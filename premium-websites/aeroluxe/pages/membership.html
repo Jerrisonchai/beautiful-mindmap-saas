@@ -15,7 +15,11 @@
 
     <style>
         .page-header {
-            padding: 8rem 0 4rem;
+            padding: 10rem 0 6rem;
+            background-image: linear-gradient(rgba(30, 58, 95, 0.7), rgba(30, 58, 95, 0.8)), url('https://images.unsplash.com/photo-1559067515-bbadfa1251fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
             background-color: var(--bg-light);
             text-align: center;
         }
@@ -71,9 +75,9 @@
 <body>
 
     <!-- Navigation -->
-    <nav class="navbar scrolled">
+    <nav class="navbar scrolled" aria-label="Main Navigation">
         <div class="container">
-            <a href="../index.html" class="logo">AeroLuxe</a>
+            <a href="../index.html" class="logo" aria-label="AeroLuxe Home">AeroLuxe</a>
             <ul class="nav-links">
                 <li><a href="fleet.html">Fleet</a></li>
                 <li><a href="services.html">Services</a></li>
@@ -84,12 +88,12 @@
         </div>
     </nav>
 
-    <main id="main-content">
+    <main id="main-content" aria-label="Membership Content">
         <!-- Page Header -->
         <section class="page-header">
             <div class="container">
-                <h1>Jet Card Membership</h1>
-                <p>Guaranteed availability. Fixed hourly rates. Zero compromises.</p>
+                <h1>Exclusive Jet Membership</h1>
+                <p style="max-width: 600px; margin: 1rem auto 0; color: #e0e0e0; font-size: 1.125rem;">Guaranteed availability. Transparent, locked-in hourly rates. Zero compromises. Discover the ultimate in private aviation freedom with our tailored Jet Card programs.</p>
             </div>
         </section>
 
@@ -101,9 +105,9 @@
                     <!-- Silver Tier -->
                     <div class="card tier-card gsap-reveal">
                         <h3>Silver</h3>
-                        <p style="color: var(--secondary);">For the occasional traveler</p>
-                        <div class="tier-price">$25,000<span style="font-size: 1rem; color: #666; font-family: var(--font-body); font-weight: 400;"> / year</span></div>
-                        <p style="font-size: 0.9rem; color: #666; border-bottom: 1px solid #eee; padding-bottom: 1.5rem;">Access our light and midsize jets with priority booking.</p>
+                        <p style="color: var(--secondary);">For the strategic traveler</p>
+                        <div class="tier-price">$25,000<span style="font-size: 1rem; color: #e0e0e0; font-family: var(--font-body); font-weight: 400;"> / year</span></div>
+                        <p style="font-size: 0.9rem; color: #e0e0e0; line-height: 1.5; border-bottom: 1px solid #eee; padding-bottom: 1.5rem;">Seamless access to our premier light and midsize jets with priority booking, designed for regional business and leisure travel.</p>
 
                         <ul class="tier-features">
                             <li><i data-lucide="check-circle"></i> 50 Flight Hours</li>
@@ -117,9 +121,9 @@
                     <!-- Gold Tier (Featured) -->
                     <div class="card tier-card featured gsap-reveal">
                         <h3>Gold</h3>
-                        <p style="color: var(--secondary);">For business and leisure</p>
-                        <div class="tier-price">$50,000<span style="font-size: 1rem; color: #666; font-family: var(--font-body); font-weight: 400;"> / year</span></div>
-                        <p style="font-size: 0.9rem; color: #666; border-bottom: 1px solid #eee; padding-bottom: 1.5rem;">Dedicated concierge and access to the entire fleet.</p>
+                        <p style="color: var(--secondary);">For the executive lifestyle</p>
+                        <div class="tier-price">$50,000<span style="font-size: 1rem; color: #e0e0e0; font-family: var(--font-body); font-weight: 400;"> / year</span></div>
+                        <p style="font-size: 0.9rem; color: #e0e0e0; line-height: 1.5; border-bottom: 1px solid #eee; padding-bottom: 1.5rem;">A dedicated 24/7 aviation concierge, expanded global reach, and guaranteed access to our entire transcontinental fleet.</p>
 
                         <ul class="tier-features">
                             <li><i data-lucide="check-circle"></i> 100 Flight Hours</li>
@@ -134,9 +138,9 @@
                     <!-- Platinum Tier -->
                     <div class="card tier-card gsap-reveal">
                         <h3>Platinum</h3>
-                        <p style="color: var(--secondary);">The ultimate luxury</p>
-                        <div class="tier-price">$100,000<span style="font-size: 1rem; color: #666; font-family: var(--font-body); font-weight: 400;"> / year</span></div>
-                        <p style="font-size: 0.9rem; color: #666; border-bottom: 1px solid #eee; padding-bottom: 1.5rem;">Unlimited access, global support, family sharing.</p>
+                        <p style="color: var(--secondary);">The pinnacle of private aviation</p>
+                        <div class="tier-price">$100,000<span style="font-size: 1rem; color: #e0e0e0; font-family: var(--font-body); font-weight: 400;"> / year</span></div>
+                        <p style="font-size: 0.9rem; color: #e0e0e0; line-height: 1.5; border-bottom: 1px solid #eee; padding-bottom: 1.5rem;">Unrivaled global support, comprehensive family sharing, and unlimited access. The true alternative to aircraft ownership.</p>
 
                         <ul class="tier-features">
                             <li><i data-lucide="check-circle"></i> Unlimited Flight Hours (Pay as you fly)</li>

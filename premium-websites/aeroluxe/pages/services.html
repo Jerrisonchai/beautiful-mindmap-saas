@@ -15,7 +15,11 @@
 
     <style>
         .page-header {
-            padding: 8rem 0 4rem;
+            padding: 10rem 0 6rem;
+            background-image: linear-gradient(rgba(30, 58, 95, 0.7), rgba(30, 58, 95, 0.8)), url('https://images.unsplash.com/photo-1542869781-a272dcbc082f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
             background-color: var(--bg-light);
             text-align: center;
         }
@@ -41,9 +45,9 @@
 <body>
 
     <!-- Navigation -->
-    <nav class="navbar scrolled">
+    <nav class="navbar scrolled" aria-label="Main Navigation">
         <div class="container">
-            <a href="../index.html" class="logo">AeroLuxe</a>
+            <a href="../index.html" class="logo" aria-label="AeroLuxe Home">AeroLuxe</a>
             <ul class="nav-links">
                 <li><a href="fleet.html">Fleet</a></li>
                 <li><a href="services.html" style="color: var(--accent);">Services</a></li>
@@ -54,12 +58,12 @@
         </div>
     </nav>
 
-    <main id="main-content">
+    <main id="main-content" aria-label="Services Content">
         <!-- Page Header -->
         <section class="page-header">
             <div class="container">
-                <h1>Our Services</h1>
-                <p>Comprehensive aviation solutions tailored to your exacting standards.</p>
+                <h1>Uncompromising Aviation Excellence</h1>
+                <p style="max-width: 600px; margin: 1rem auto 0; color: #e0e0e0; font-size: 1.125rem;">From on-demand charter to specialized medical transport, we provide comprehensive aviation solutions meticulously tailored to meet the exacting standards of our global clientele.</p>
             </div>
         </section>
 
@@ -74,7 +78,7 @@
                             <i data-lucide="plane"></i>
                         </div>
                         <h3>Charter Flights</h3>
-                        <p style="color: #666; margin-bottom: 1.5rem;">On-demand booking with absolute flexibility. Access thousands of private jets globally with as little as 4 hours notice. No membership required.</p>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">Experience the ultimate freedom with our on-demand charter services. Access a curated fleet of thousands of private jets globally with as little as four hours' notice, ensuring you reach your destination with absolute flexibility and uncompromising comfort. No upfront commitment required.</p>
                         <a href="contact.html" class="btn btn-outline" style="width: 100%;">Book Now</a>
                     </div>
 
@@ -83,8 +87,8 @@
                         <div class="service-icon-container">
                             <i data-lucide="tag"></i>
                         </div>
-                        <h3>Empty Legs</h3>
-                        <p style="color: #666; margin-bottom: 1.5rem;">Experience luxury for less. Book repositioning flights at up to 70% off standard charter rates. Perfect for flexible travelers.</p>
+                        <h3>Empty Leg Specials</h3>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">Optimize your travel budget without sacrificing the luxury experience. Take advantage of our exclusive repositioning flights, offering up to 70% off standard private charter rates. An exceptional opportunity for clients with flexible itineraries seeking premium travel value.</p>
                         <a href="contact.html" class="btn btn-outline" style="width: 100%;">View Flights</a>
                     </div>
 
@@ -93,8 +97,8 @@
                         <div class="service-icon-container">
                             <i data-lucide="award"></i>
                         </div>
-                        <h3>Jet Membership</h3>
-                        <p style="color: #666; margin-bottom: 1.5rem;">Annual plans offering guaranteed availability, fixed hourly rates, and priority access to our fleet without the hassle of ownership.</p>
+                        <h3>Jet Membership Programs</h3>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">Elevate your travel strategy with our tiered annual membership plans. Benefit from guaranteed global availability, locked-in hourly rates, and priority access to our elite fleet, delivering all the advantages of private aircraft ownership without the associated overhead and complexities.</p>
                         <a href="membership.html" class="btn btn-outline" style="width: 100%;">Explore Tiers</a>
                     </div>
 
@@ -103,8 +107,8 @@
                         <div class="service-icon-container">
                             <i data-lucide="package"></i>
                         </div>
-                        <h3>Specialized Cargo</h3>
-                        <p style="color: #666; margin-bottom: 1.5rem;">Rapid, secure transport for high-value, time-sensitive freight. From vital components to priceless art, we ensure safe delivery.</p>
+                        <h3>Specialized Cargo Operations</h3>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">Trust our specialized cargo operations for the rapid, highly secure transport of your most valuable and time-sensitive freight. Whether moving crucial industrial components, sensitive documents, or priceless fine art, our dedicated logistics team guarantees safe and discreet delivery.</p>
                         <a href="contact.html" class="btn btn-outline" style="width: 100%;">Inquire</a>
                     </div>
 
@@ -113,8 +117,8 @@
                         <div class="service-icon-container">
                             <i data-lucide="heart-pulse"></i>
                         </div>
-                        <h3>Medical Transport</h3>
-                        <p style="color: #666; margin-bottom: 1.5rem;">Fully equipped air ambulances with specialized medical teams. Fast, safe organ transport and patient relocation services globally.</p>
+                        <h3>Medical & Evacuation Transport</h3>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">When time is of the essence, rely on our fully equipped air ambulances staffed with specialized, critical-care medical teams. We provide rapid, secure organ transport and comprehensive patient relocation services globally, prioritizing safety and immediate medical intervention.</p>
                         <a href="contact.html" class="btn btn-outline" style="width: 100%;">Urgent Request</a>
                     </div>
 
@@ -123,8 +127,8 @@
                         <div class="service-icon-container">
                             <i data-lucide="concierge-bell"></i>
                         </div>
-                        <h3>VIP Concierge</h3>
-                        <p style="color: #666; margin-bottom: 1.5rem;">Beyond the flight. We arrange ground transport, in-flight bespoke catering, exclusive hotel bookings, and event access.</p>
+                        <h3>VIP Concierge Services</h3>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">Our commitment extends far beyond the runway. Our dedicated concierge team handles every detail of your journey, from arranging secure luxury ground transportation and Michelin-starred in-flight catering, to securing exclusive hotel accommodations and access to premier global events.</p>
                         <a href="contact.html" class="btn btn-outline" style="width: 100%;">Contact Concierge</a>
                     </div>
 

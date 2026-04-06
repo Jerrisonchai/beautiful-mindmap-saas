@@ -223,7 +223,7 @@ a {
   border: 1px solid #E0E0E0;
   border-radius: 8px;
   overflow: hidden;
-  transition: all 0.4s ease;
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
   padding: 1.5rem;
 }
 
@@ -318,8 +318,13 @@ a {
 
 /* Utility for GSAP */
 .gsap-reveal {
-  /* opacity: 0;
-  visibility: hidden; */
+  opacity: 0;
+  visibility: hidden;
+}
+
+.card {
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* Responsive */

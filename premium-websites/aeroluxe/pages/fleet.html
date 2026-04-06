@@ -24,9 +24,9 @@
 <body>
 
     <!-- Navigation (solid background for inner pages) -->
-    <nav class="navbar scrolled">
+    <nav class="navbar scrolled" aria-label="Main Navigation">
         <div class="container">
-            <a href="../index.html" class="logo">AeroLuxe</a>
+            <a href="../index.html" class="logo" aria-label="AeroLuxe Home">AeroLuxe</a>
             <ul class="nav-links">
                 <li><a href="fleet.html" style="color: var(--accent);">Fleet</a></li>
                 <li><a href="services.html">Services</a></li>
@@ -37,7 +37,7 @@
         </div>
     </nav>
 
-    <main id="main-content">
+    <main id="main-content" aria-label="Fleet Content">
         <!-- Page Header -->
         <section class="page-header">
             <div class="container">
@@ -76,62 +76,70 @@
                 <div class="grid-3">
                     <!-- Aircraft Card 1 -->
                     <div class="card" onclick="openModal('Citation CJ3+')">
-                        <div class="card-img-placeholder">Citation CJ3+ Render</div>
-                        <h3>Citation CJ3+</h3>
-                        <p style="color: var(--secondary); margin-bottom: 1rem;">Light Jet</p>
-                        <div class="specs-grid">
+                        <img src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Citation CJ3+ private jet" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px 12px 0 0; border-bottom: 1px solid #eee;">
+                        <h3 style="padding: 1.5rem 1.5rem 0;">Citation CJ3+</h3>
+                        <p style="padding: 0 1.5rem; color: var(--secondary); margin-bottom: 1rem;">Light Jet</p>
+                        <div class="specs-grid" style="padding: 0 1.5rem;">
                             <div><i data-lucide="users"></i> 6-8 Pass</div>
                             <div><i data-lucide="map"></i> 2,040 nm</div>
                             <div><i data-lucide="gauge"></i> 478 mph</div>
                             <div><i data-lucide="maximize"></i> 4'10" H</div>
                         </div>
-                        <div class="price">$4,500/hr</div>
-                        <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        <div class="price" style="padding: 1rem 1.5rem 0;">$4,500/hr</div>
+                        <div style="padding: 1rem 1.5rem 1.5rem;">
+                            <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        </div>
                     </div>
 
                     <!-- Aircraft Card 2 -->
                     <div class="card" onclick="openModal('Challenger 350')">
-                        <div class="card-img-placeholder">Challenger 350 Render</div>
-                        <h3>Challenger 350</h3>
-                        <p style="color: var(--secondary); margin-bottom: 1rem;">Super Midsize Jet</p>
-                        <div class="specs-grid">
+                        <img src="https://images.unsplash.com/photo-1559067515-bbadfa1251fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Challenger 350 private jet" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px 12px 0 0; border-bottom: 1px solid #eee;">
+                        <h3 style="padding: 1.5rem 1.5rem 0;">Challenger 350</h3>
+                        <p style="padding: 0 1.5rem; color: var(--secondary); margin-bottom: 1rem;">Super Midsize Jet</p>
+                        <div class="specs-grid" style="padding: 0 1.5rem;">
                             <div><i data-lucide="users"></i> 9-10 Pass</div>
                             <div><i data-lucide="map"></i> 3,200 nm</div>
                             <div><i data-lucide="gauge"></i> 528 mph</div>
                             <div><i data-lucide="maximize"></i> 6'0" H</div>
                         </div>
-                        <div class="price">$7,200/hr</div>
-                        <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        <div class="price" style="padding: 1rem 1.5rem 0;">$7,200/hr</div>
+                        <div style="padding: 1rem 1.5rem 1.5rem;">
+                            <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        </div>
                     </div>
 
                     <!-- Aircraft Card 3 -->
                     <div class="card" onclick="openModal('Gulfstream G650')">
-                        <div class="card-img-placeholder">Gulfstream G650 Render</div>
-                        <h3>Gulfstream G650</h3>
-                        <p style="color: var(--secondary); margin-bottom: 1rem;">Heavy Jet</p>
-                        <div class="specs-grid">
+                        <img src="https://images.unsplash.com/photo-1596395819057-cb35567b4016?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gulfstream G650 private jet" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px 12px 0 0; border-bottom: 1px solid #eee;">
+                        <h3 style="padding: 1.5rem 1.5rem 0;">Gulfstream G650</h3>
+                        <p style="padding: 0 1.5rem; color: var(--secondary); margin-bottom: 1rem;">Heavy Jet</p>
+                        <div class="specs-grid" style="padding: 0 1.5rem;">
                             <div><i data-lucide="users"></i> 13-16 Pass</div>
                             <div><i data-lucide="map"></i> 7,000 nm</div>
                             <div><i data-lucide="gauge"></i> 610 mph</div>
                             <div><i data-lucide="maximize"></i> 6'5" H</div>
                         </div>
-                        <div class="price">$12,000/hr</div>
-                        <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        <div class="price" style="padding: 1rem 1.5rem 0;">$12,000/hr</div>
+                        <div style="padding: 1rem 1.5rem 1.5rem;">
+                            <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        </div>
                     </div>
 
                     <!-- Aircraft Card 4 -->
                     <div class="card" onclick="openModal('Phenom 300E')">
-                        <div class="card-img-placeholder">Phenom 300E Render</div>
-                        <h3>Phenom 300E</h3>
-                        <p style="color: var(--secondary); margin-bottom: 1rem;">Light Jet</p>
-                        <div class="specs-grid">
+                        <img src="https://images.unsplash.com/photo-1583212879503-f0927df4a32c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Phenom 300E private jet" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px 12px 0 0; border-bottom: 1px solid #eee;">
+                        <h3 style="padding: 1.5rem 1.5rem 0;">Phenom 300E</h3>
+                        <p style="padding: 0 1.5rem; color: var(--secondary); margin-bottom: 1rem;">Light Jet</p>
+                        <div class="specs-grid" style="padding: 0 1.5rem;">
                             <div><i data-lucide="users"></i> 7-8 Pass</div>
                             <div><i data-lucide="map"></i> 2,010 nm</div>
                             <div><i data-lucide="gauge"></i> 533 mph</div>
                             <div><i data-lucide="maximize"></i> 4'11" H</div>
                         </div>
-                        <div class="price">$4,800/hr</div>
-                        <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        <div class="price" style="padding: 1rem 1.5rem 0;">$4,800/hr</div>
+                        <div style="padding: 1rem 1.5rem 1.5rem;">
+                            <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        </div>
                     </div>
                 </div>
             </div>

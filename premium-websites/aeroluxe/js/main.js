@@ -217,28 +217,41 @@ document.addEventListener('DOMContentLoaded', () => {
     // Staggered Cards Animation
     const cards = gsap.utils.toArray('.card');
     if (cards.length > 0) {
-        gsap.from(cards, {
-            scrollTrigger: {
-                trigger: cards[0], // Trigger animation when the first card enters
-                start: 'top 80%',
-            },
-            y: 50,
-            opacity: 0,
-            duration: 0.8,
-            stagger: 0.2,
-            ease: "power3.out"
+        // Find containers of cards to trigger individually instead of all at once based on first card
+        // Group cards by their parent container
+        const containers = [...new Set(cards.map(c => c.parentElement))];
+
+        containers.forEach(container => {
+            const containerCards = Array.from(container.querySelectorAll('.card'));
+            if (containerCards.length > 0) {
+                gsap.fromTo(containerCards,
+                    { autoAlpha: 0, y: 50 },
+                    {
+                        scrollTrigger: {
+                            trigger: container,
+                            start: 'top 85%',
+                        },
+                        autoAlpha: 1,
+                        y: 0,
+                        duration: 0.8,
+                        stagger: 0.15,
+                        ease: "power3.out"
+                    }
+                );
+            }
         });
     }
 
     // Generic Fade-in elements
-    const fadeElements = gsap.utils.toArray('.gsap-reveal');
+    const fadeElements = gsap.utils.toArray('.gsap-reveal:not(.card)');
     fadeElements.forEach((el) => {
         gsap.fromTo(el,
             { autoAlpha: 0, y: 30 },
             {
                 scrollTrigger: {
                     trigger: el,
-                    start: 'top 85%'
+                    start: 'top 85%',
+                    toggleActions: "play none none none"
                 },
                 autoAlpha: 1,
                 y: 0,
