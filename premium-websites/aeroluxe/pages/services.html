@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | AeroLuxe</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+
+    <style>
+        .page-header {
+            padding: 10rem 0 6rem;
+            background-image: linear-gradient(rgba(30, 58, 95, 0.7), rgba(30, 58, 95, 0.8)), url('https://images.unsplash.com/photo-1542869781-a272dcbc082f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+        .service-icon-container {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(0, 168, 232, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+        .card:hover .service-icon-container {
+            background-color: var(--accent);
+            color: var(--bg-white);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled" aria-label="Main Navigation">
+        <div class="container">
+            <a href="../index.html" class="logo" aria-label="AeroLuxe Home">AeroLuxe</a>
+            <ul class="nav-links">
+                <li><a href="fleet.html">Fleet</a></li>
+                <li><a href="services.html" style="color: var(--accent);">Services</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li><a href="contact.html" class="btn btn-outline" style="padding: 0.4rem 1rem; color: white; border-color: white;">Quote</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main-content" aria-label="Services Content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Uncompromising Aviation Excellence</h1>
+                <p style="max-width: 600px; margin: 1rem auto 0; color: #e0e0e0; font-size: 1.125rem;">From on-demand charter to specialized medical transport, we provide comprehensive aviation solutions meticulously tailored to meet the exacting standards of our global clientele.</p>
+            </div>
+        </section>
+
+        <!-- Services Content -->
+        <section class="section">
+            <div class="container">
+                <div class="grid-3" id="services-content">
+
+                    <!-- Service 1: Charter -->
+                    <div class="card gsap-reveal">
+                        <div class="service-icon-container">
+                            <i data-lucide="plane"></i>
+                        </div>
+                        <h3>Charter Flights</h3>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">Experience the ultimate freedom with our on-demand charter services. Access a curated fleet of thousands of private jets globally with as little as four hours' notice, ensuring you reach your destination with absolute flexibility and uncompromising comfort. No upfront commitment required.</p>
+                        <a href="contact.html" class="btn btn-outline" style="width: 100%;">Book Now</a>
+                    </div>
+
+                    <!-- Service 2: Empty Legs -->
+                    <div class="card gsap-reveal">
+                        <div class="service-icon-container">
+                            <i data-lucide="tag"></i>
+                        </div>
+                        <h3>Empty Leg Specials</h3>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">Optimize your travel budget without sacrificing the luxury experience. Take advantage of our exclusive repositioning flights, offering up to 70% off standard private charter rates. An exceptional opportunity for clients with flexible itineraries seeking premium travel value.</p>
+                        <a href="contact.html" class="btn btn-outline" style="width: 100%;">View Flights</a>
+                    </div>
+
+                    <!-- Service 3: Membership -->
+                    <div class="card gsap-reveal">
+                        <div class="service-icon-container">
+                            <i data-lucide="award"></i>
+                        </div>
+                        <h3>Jet Membership Programs</h3>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">Elevate your travel strategy with our tiered annual membership plans. Benefit from guaranteed global availability, locked-in hourly rates, and priority access to our elite fleet, delivering all the advantages of private aircraft ownership without the associated overhead and complexities.</p>
+                        <a href="membership.html" class="btn btn-outline" style="width: 100%;">Explore Tiers</a>
+                    </div>
+
+                    <!-- Service 4: Cargo -->
+                    <div class="card gsap-reveal">
+                        <div class="service-icon-container">
+                            <i data-lucide="package"></i>
+                        </div>
+                        <h3>Specialized Cargo Operations</h3>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">Trust our specialized cargo operations for the rapid, highly secure transport of your most valuable and time-sensitive freight. Whether moving crucial industrial components, sensitive documents, or priceless fine art, our dedicated logistics team guarantees safe and discreet delivery.</p>
+                        <a href="contact.html" class="btn btn-outline" style="width: 100%;">Inquire</a>
+                    </div>
+
+                    <!-- Service 5: Medical -->
+                    <div class="card gsap-reveal">
+                        <div class="service-icon-container">
+                            <i data-lucide="heart-pulse"></i>
+                        </div>
+                        <h3>Medical & Evacuation Transport</h3>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">When time is of the essence, rely on our fully equipped air ambulances staffed with specialized, critical-care medical teams. We provide rapid, secure organ transport and comprehensive patient relocation services globally, prioritizing safety and immediate medical intervention.</p>
+                        <a href="contact.html" class="btn btn-outline" style="width: 100%;">Urgent Request</a>
+                    </div>
+
+                    <!-- Service 6: Concierge -->
+                    <div class="card gsap-reveal">
+                        <div class="service-icon-container">
+                            <i data-lucide="concierge-bell"></i>
+                        </div>
+                        <h3>VIP Concierge Services</h3>
+                        <p style="color: #e0e0e0; margin-bottom: 1.5rem; line-height: 1.6;">Our commitment extends far beyond the runway. Our dedicated concierge team handles every detail of your journey, from arranging secure luxury ground transportation and Michelin-starred in-flight catering, to securing exclusive hotel accommodations and access to premier global events.</p>
+                        <a href="contact.html" class="btn btn-outline" style="width: 100%;">Contact Concierge</a>
+                    </div>
+
+                </div>
+
+                <div class="text-center gsap-reveal" style="margin-top: 4rem;">
+                    <h2 style="margin-bottom: 1rem;">Need a Custom Solution?</h2>
+                    <p style="margin-bottom: 2rem;">Our aviation experts are available 24/7 to design the perfect travel itinerary for your unique needs.</p>
+                    <a href="contact.html" class="btn btn-silver">Speak to an Expert</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Placeholder -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2024 AeroLuxe Aviation.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

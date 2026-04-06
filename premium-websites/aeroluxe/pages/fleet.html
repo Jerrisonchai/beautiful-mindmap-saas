@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Fleet | AeroLuxe</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation (solid background for inner pages) -->
+    <nav class="navbar scrolled" aria-label="Main Navigation">
+        <div class="container">
+            <a href="../index.html" class="logo" aria-label="AeroLuxe Home">AeroLuxe</a>
+            <ul class="nav-links">
+                <li><a href="fleet.html" style="color: var(--accent);">Fleet</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li><a href="contact.html" class="btn btn-outline" style="padding: 0.4rem 1rem; color: white; border-color: white;">Quote</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main-content" aria-label="Fleet Content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Our Luxury Fleet</h1>
+                <p>Discover the perfect aircraft for your journey.</p>
+            </div>
+        </section>
+
+        <!-- Filters & Grid -->
+        <section class="section">
+            <div class="container">
+
+                <!-- Advanced Filters -->
+                <div class="filters gsap-reveal" style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center;">
+                    <select class="filter-select" style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc;">
+                        <option value="">Jet Type</option>
+                        <option value="light">Light Jet</option>
+                        <option value="midsize">Midsize Jet</option>
+                        <option value="heavy">Heavy Jet</option>
+                    </select>
+                    <select class="filter-select" style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc;">
+                        <option value="">Range</option>
+                        <option value="short">Short (< 1500 nm)</option>
+                        <option value="medium">Medium (1500 - 4000 nm)</option>
+                        <option value="long">Long (> 4000 nm)</option>
+                    </select>
+                    <select class="filter-select" style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc;">
+                        <option value="">Passengers</option>
+                        <option value="small">1 - 6</option>
+                        <option value="medium">7 - 10</option>
+                        <option value="large">11+</option>
+                    </select>
+                </div>
+
+                <!-- Aircraft Grid -->
+                <div class="grid-3">
+                    <!-- Aircraft Card 1 -->
+                    <div class="card" onclick="openModal('Citation CJ3+')">
+                        <img src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Citation CJ3+ private jet" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px 12px 0 0; border-bottom: 1px solid #eee;">
+                        <h3 style="padding: 1.5rem 1.5rem 0;">Citation CJ3+</h3>
+                        <p style="padding: 0 1.5rem; color: var(--secondary); margin-bottom: 1rem;">Light Jet</p>
+                        <div class="specs-grid" style="padding: 0 1.5rem;">
+                            <div><i data-lucide="users"></i> 6-8 Pass</div>
+                            <div><i data-lucide="map"></i> 2,040 nm</div>
+                            <div><i data-lucide="gauge"></i> 478 mph</div>
+                            <div><i data-lucide="maximize"></i> 4'10" H</div>
+                        </div>
+                        <div class="price" style="padding: 1rem 1.5rem 0;">$4,500/hr</div>
+                        <div style="padding: 1rem 1.5rem 1.5rem;">
+                            <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        </div>
+                    </div>
+
+                    <!-- Aircraft Card 2 -->
+                    <div class="card" onclick="openModal('Challenger 350')">
+                        <img src="https://images.unsplash.com/photo-1559067515-bbadfa1251fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Challenger 350 private jet" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px 12px 0 0; border-bottom: 1px solid #eee;">
+                        <h3 style="padding: 1.5rem 1.5rem 0;">Challenger 350</h3>
+                        <p style="padding: 0 1.5rem; color: var(--secondary); margin-bottom: 1rem;">Super Midsize Jet</p>
+                        <div class="specs-grid" style="padding: 0 1.5rem;">
+                            <div><i data-lucide="users"></i> 9-10 Pass</div>
+                            <div><i data-lucide="map"></i> 3,200 nm</div>
+                            <div><i data-lucide="gauge"></i> 528 mph</div>
+                            <div><i data-lucide="maximize"></i> 6'0" H</div>
+                        </div>
+                        <div class="price" style="padding: 1rem 1.5rem 0;">$7,200/hr</div>
+                        <div style="padding: 1rem 1.5rem 1.5rem;">
+                            <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        </div>
+                    </div>
+
+                    <!-- Aircraft Card 3 -->
+                    <div class="card" onclick="openModal('Gulfstream G650')">
+                        <img src="https://images.unsplash.com/photo-1596395819057-cb35567b4016?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gulfstream G650 private jet" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px 12px 0 0; border-bottom: 1px solid #eee;">
+                        <h3 style="padding: 1.5rem 1.5rem 0;">Gulfstream G650</h3>
+                        <p style="padding: 0 1.5rem; color: var(--secondary); margin-bottom: 1rem;">Heavy Jet</p>
+                        <div class="specs-grid" style="padding: 0 1.5rem;">
+                            <div><i data-lucide="users"></i> 13-16 Pass</div>
+                            <div><i data-lucide="map"></i> 7,000 nm</div>
+                            <div><i data-lucide="gauge"></i> 610 mph</div>
+                            <div><i data-lucide="maximize"></i> 6'5" H</div>
+                        </div>
+                        <div class="price" style="padding: 1rem 1.5rem 0;">$12,000/hr</div>
+                        <div style="padding: 1rem 1.5rem 1.5rem;">
+                            <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        </div>
+                    </div>
+
+                    <!-- Aircraft Card 4 -->
+                    <div class="card" onclick="openModal('Phenom 300E')">
+                        <img src="https://images.unsplash.com/photo-1583212879503-f0927df4a32c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Phenom 300E private jet" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px 12px 0 0; border-bottom: 1px solid #eee;">
+                        <h3 style="padding: 1.5rem 1.5rem 0;">Phenom 300E</h3>
+                        <p style="padding: 0 1.5rem; color: var(--secondary); margin-bottom: 1rem;">Light Jet</p>
+                        <div class="specs-grid" style="padding: 0 1.5rem;">
+                            <div><i data-lucide="users"></i> 7-8 Pass</div>
+                            <div><i data-lucide="map"></i> 2,010 nm</div>
+                            <div><i data-lucide="gauge"></i> 533 mph</div>
+                            <div><i data-lucide="maximize"></i> 4'11" H</div>
+                        </div>
+                        <div class="price" style="padding: 1rem 1.5rem 0;">$4,800/hr</div>
+                        <div style="padding: 1rem 1.5rem 1.5rem;">
+                            <button class="btn btn-outline" style="width: 100%;">View Details & 3D</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 3D Viewer Modal -->
+    <div id="viewer-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 2rem; border-radius: 8px; width: 90%; max-width: 800px; position: relative;">
+            <button onclick="closeModal()" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; cursor: pointer;"><i data-lucide="x"></i></button>
+            <h2 id="modal-title" style="margin-bottom: 1rem;">Aircraft</h2>
+
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                <button class="btn btn-accent" style="padding: 0.5rem 1rem;">Exterior 3D</button>
+                <button class="btn btn-outline" style="padding: 0.5rem 1rem;">Interior View</button>
+            </div>
+
+            <div style="width: 100%; height: 400px; background: #eee; display: flex; align-items: center; justify-content: center; font-style: italic; color: #888;">
+                Interactive 3D Model Area (Three.js integration point)
+            </div>
+
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="contact.html" class="btn btn-silver">Request Quote for this Aircraft</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Placeholder -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2024 AeroLuxe Aviation.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        function openModal(aircraftName) {
+            document.getElementById('modal-title').innerText = aircraftName;
+            const modal = document.getElementById('viewer-modal');
+            modal.style.display = 'flex';
+            gsap.fromTo(modal.children[0], {scale: 0.8, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "power2.out"});
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('viewer-modal');
+            gsap.to(modal.children[0], {scale: 0.8, opacity: 0, duration: 0.2, ease: "power2.in", onComplete: () => {
+                modal.style.display = 'none';
+            }});
+        }
+    </script>
+</body>
+</html>
