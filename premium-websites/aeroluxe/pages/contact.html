@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Booking | AeroLuxe</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: var(--font-body);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="../index.html" class="logo">AeroLuxe</a>
+            <ul class="nav-links">
+                <li><a href="fleet.html">Fleet</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li><a href="contact.html" class="btn btn-accent" style="padding: 0.4rem 1rem;">Quote</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Instant Quote & Concierge</h1>
+                <p>We are at your service 24/7. Request a flight or speak with an expert.</p>
+            </div>
+        </section>
+
+        <!-- Contact Content -->
+        <section class="section">
+            <div class="container">
+                <div class="grid-2" id="contact-content">
+
+                    <!-- Instant Quote Form -->
+                    <div class="card gsap-reveal" style="padding: 3rem;">
+                        <h2 style="margin-bottom: 2rem;">Request a Flight</h2>
+                        <form id="quote-form">
+                            <div class="grid-2" style="gap: 1rem; margin-bottom: 0;">
+                                <div class="form-group">
+                                    <label for="departure">Departure</label>
+                                    <input type="text" id="departure" class="form-control" placeholder="City or Airport Code" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="arrival">Arrival</label>
+                                    <input type="text" id="arrival" class="form-control" placeholder="City or Airport Code" required>
+                                </div>
+                            </div>
+                            <div class="grid-2" style="gap: 1rem; margin-bottom: 0;">
+                                <div class="form-group">
+                                    <label for="date">Date</label>
+                                    <input type="date" id="date" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="passengers">Passengers</label>
+                                    <input type="number" id="passengers" class="form-control" min="1" max="19" value="1" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="aircraft-pref">Aircraft Preference</label>
+                                <select id="aircraft-pref" class="form-control">
+                                    <option value="4500">Light Jet (Est. $4,500/hr)</option>
+                                    <option value="7200">Midsize Jet (Est. $7,200/hr)</option>
+                                    <option value="12000">Heavy Jet (Est. $12,000/hr)</option>
+                                </select>
+                            </div>
+
+                            <!-- Real-time Estimator -->
+                            <div style="background-color: var(--bg-light); padding: 1.5rem; border-radius: 4px; margin-bottom: 1.5rem; text-align: center;">
+                                <p style="margin-bottom: 0.5rem; font-weight: 600;">Estimated Flight Cost</p>
+                                <div id="price-estimate" style="font-family: var(--font-heading); font-size: 2rem; color: var(--primary); font-weight: 800;">
+                                    $9,000
+                                </div>
+                                <p style="font-size: 0.8rem; color: #666; margin-top: 0.5rem;">*Estimate based on 2-hour minimum flight time. Final quote may vary.</p>
+                            </div>
+
+                            <button type="submit" class="btn btn-silver" style="width: 100%;">Request Official Quote</button>
+                        </form>
+                    </div>
+
+                    <!-- 24/7 Concierge & VIP Booking -->
+                    <div class="gsap-reveal" style="display: flex; flex-direction: column; justify-content: center;">
+                        <div style="margin-bottom: 3rem;">
+                            <h2 style="margin-bottom: 1rem;">24/7 Concierge</h2>
+                            <p style="color: #666; margin-bottom: 1.5rem;">Our aviation specialists are available around the clock to assist with your travel arrangements, cater to special requests, and ensure a seamless journey.</p>
+
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <div style="background-color: var(--primary); color: white; padding: 1rem; border-radius: 50%;">
+                                    <i data-lucide="phone"></i>
+                                </div>
+                                <div>
+                                    <p style="font-size: 0.9rem; color: #666; margin: 0;">Call Us Anytime</p>
+                                    <p style="font-size: 1.2rem; font-weight: 600; margin: 0;">+1 (888) 555-AERO</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="background-color: #25D366; color: white; padding: 1rem; border-radius: 50%;">
+                                    <i data-lucide="message-circle"></i>
+                                </div>
+                                <div>
+                                    <p style="font-size: 0.9rem; color: #666; margin: 0;">Instant Chat</p>
+                                    <a href="#" style="font-size: 1.2rem; font-weight: 600; margin: 0; color: var(--text-dark);">WhatsApp Concierge</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card" style="background-color: var(--primary); color: white; border: none;">
+                            <h3 style="color: white; margin-bottom: 1rem;">VIP Callback Service</h3>
+                            <p style="color: var(--secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">For high-profile clients, executives, and complex itineraries, request a callback from our senior aviation directors.</p>
+                            <a href="#" class="btn btn-outline" style="color: white; border-color: white; width: 100%;">Request VIP Callback</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Placeholder -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2024 AeroLuxe Aviation.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Simple estimator logic
+        const aircraftSelect = document.getElementById('aircraft-pref');
+        const estimateDisplay = document.getElementById('price-estimate');
+
+        if (aircraftSelect && estimateDisplay) {
+            aircraftSelect.addEventListener('change', (e) => {
+                const hourlyRate = parseInt(e.target.value, 10);
+                const estimatedCost = hourlyRate * 2; // Assume 2 hour minimum
+                estimateDisplay.innerText = '$' + estimatedCost.toLocaleString();
+            });
+        }
+    </script>
+</body>
+</html>

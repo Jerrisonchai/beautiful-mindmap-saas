@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations | AeroLuxe</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+
+    <style>
+        .page-header {
+            padding: 8rem 0 4rem;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="../index.html" class="logo">AeroLuxe</a>
+            <ul class="nav-links">
+                <li><a href="fleet.html">Fleet</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="destinations.html" style="color: var(--accent);">Destinations</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li><a href="contact.html" class="btn btn-outline" style="padding: 0.4rem 1rem; color: white; border-color: white;">Quote</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Global Reach</h1>
+                <p>Access exclusive private terminals worldwide.</p>
+            </div>
+        </section>
+
+        <!-- Interactive Map Section -->
+        <section class="section">
+            <div class="container text-center gsap-reveal">
+                <h2>Our Global Network</h2>
+                <p style="margin-bottom: 2rem;">Connecting you to over 5,000 private airports worldwide.</p>
+
+                <div style="position: relative; width: 100%; max-width: 1000px; margin: 0 auto; background: var(--bg-light); border-radius: 8px; padding: 2rem;">
+                    <!-- SVG World Map Placeholder with interactive dots -->
+                    <svg viewBox="0 0 800 400" style="width: 100%; height: auto; opacity: 0.8;">
+                        <!-- Very simplified world map outline placeholder -->
+                        <path d="M100,100 C150,50 200,150 300,100 C400,50 500,200 600,150 C700,100 750,200 750,300 C650,350 550,250 450,300 C350,350 250,200 150,300 Z" fill="#E0E0E0" stroke="#C0C0C0" stroke-width="2"/>
+
+                        <!-- Flight Paths (Animated with CSS later or statically represented) -->
+                        <path d="M220,130 Q350,80 400,140" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5,5" />
+                        <path d="M400,140 Q480,180 500,220" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5,5" />
+
+                        <!-- Clickable Hubs -->
+                        <circle cx="220" cy="130" r="8" fill="var(--primary)" class="hub-dot"/>
+                        <text x="210" y="120" font-family="Montserrat" font-size="12" fill="var(--primary)">New York (TEB)</text>
+
+                        <circle cx="400" cy="140" r="8" fill="var(--primary)" class="hub-dot"/>
+                        <text x="390" y="130" font-family="Montserrat" font-size="12" fill="var(--primary)">London (FAB)</text>
+
+                        <circle cx="500" cy="220" r="8" fill="var(--primary)" class="hub-dot"/>
+                        <text x="510" y="210" font-family="Montserrat" font-size="12" fill="var(--primary)">Dubai (DXB)</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Routes & FBOs -->
+        <section class="section" style="background-color: var(--primary); color: white;">
+            <div class="container">
+                <div class="grid-2">
+
+                    <!-- Popular Routes -->
+                    <div class="gsap-reveal">
+                        <h2 style="color: white; margin-bottom: 2rem;">Popular Routes</h2>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div style="font-size: 1.2rem; font-weight: 600;">NYC <i data-lucide="arrow-right" style="vertical-align: middle; margin: 0 10px;"></i> Hamptons</div>
+                                    <div style="color: var(--secondary);">1.5 hr</div>
+                                </div>
+                            </li>
+                            <li style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div style="font-size: 1.2rem; font-weight: 600;">London <i data-lucide="arrow-right" style="vertical-align: middle; margin: 0 10px;"></i> Paris</div>
+                                    <div style="color: var(--secondary);">1 hr</div>
+                                </div>
+                            </li>
+                            <li style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div style="font-size: 1.2rem; font-weight: 600;">Dubai <i data-lucide="arrow-right" style="vertical-align: middle; margin: 0 10px;"></i> Maldives</div>
+                                    <div style="color: var(--secondary);">4 hr</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Exclusive FBOs -->
+                    <div class="gsap-reveal">
+                        <h2 style="color: white; margin-bottom: 2rem;">Exclusive FBO Partners</h2>
+                        <div class="card" style="background-color: rgba(255,255,255,0.1); border: none; color: white; margin-bottom: 1rem;">
+                            <h3 style="color: white;">Signature Flight Support - TEB</h3>
+                            <p style="color: var(--secondary); font-size: 0.9rem;">Teterboro, New Jersey</p>
+                            <p style="margin-top: 0.5rem;"><small>VIP Lounges, Customs clearance, Private tarmac access.</small></p>
+                        </div>
+                        <div class="card" style="background-color: rgba(255,255,255,0.1); border: none; color: white;">
+                            <h3 style="color: white;">Farnborough Airport</h3>
+                            <p style="color: var(--secondary); font-size: 0.9rem;">London, UK</p>
+                            <p style="margin-top: 0.5rem;"><small>Award-winning architecture, dedicated pet travel, fast-track immigration.</small></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Placeholder -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2024 AeroLuxe Aviation.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
