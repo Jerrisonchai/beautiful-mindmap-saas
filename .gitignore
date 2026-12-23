@@ -45,3 +45,6 @@ build/
 *.log
 *.tmp
 *.temp
+.vercel
+
+*.tsbuildinfo

@@ -1,5 +1,5 @@
 import { Document, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell, WidthType } from 'docx'
-import { PPTX } from 'pptxjs'
+import PptxGenJS from 'pptxgenjs'
 
 // Export to Markdown
 export const exportToMarkdown = (nodes: Record<string, any>, filename: string = 'mindmap') => {
@@ -24,7 +24,7 @@ export const exportToMarkdown = (nodes: Record<string, any>, filename: string = 
   if (rootId) {
     lines.push(`# ${nodes[rootId].text}`)
     lines.push('')
-    node.children.forEach((childId: string) => {
+    nodes[rootId].children.forEach((childId: string) => {
       traverse(childId, 0)
     })
   }
@@ -49,12 +49,13 @@ export const exportToWord = async (nodes: Record<string, any>, filename: string 
     const node = nodes[nodeId]
     if (!node) return
 
+    const heading = depth === 0 ? HeadingLevel.HEADING_1 :
+                    depth === 1 ? HeadingLevel.HEADING_2 :
+                    depth === 2 ? HeadingLevel.HEADING_3 : undefined
     children.push(
       new Paragraph({
         text: node.text,
-        level: depth === 0 ? HeadingLevel.HEADING_1 : 
-               depth === 1 ? HeadingLevel.HEADING_2 : 
-               depth === 2 ? HeadingLevel.HEADING_3 : HeadingLevel.NORMAL,
+        ...(heading ? { heading } : {}),
         spacing: { before: 200, after: 200 },
         alignment: depth === 0 ? AlignmentType.CENTER : AlignmentType.LEFT,
       })
@@ -90,40 +91,31 @@ export const exportToWord = async (nodes: Record<string, any>, filename: string 
 
 // Export to PowerPoint Presentation
 export const exportToPowerPoint = async (nodes: Record<string, any>, filename: string = 'mindmap') => {
-  const pptx = new PPTX()
-  
-  // Create title slide
-  const titleNode = nodes[Object.keys(nodes)[0]]
-  pptx.addSlide({
-    title: titleNode?.text || 'Mindmap',
-    subtitle: 'Generated with Beautiful Mindmap',
-    layout: 'title'
-  })
+  const pptx = new PptxGenJS()
 
-  // Create content slides for each branch
-  const traverse = (nodeId: string, depth: number = 0, parentText: string = '') => {
+  // Title slide
+  const titleNode = nodes[Object.keys(nodes)[0]]
+  const titleSlide = pptx.addSlide()
+  titleSlide.addText(titleNode?.text || 'Mindmap', { x: 0.5, y: 1.5, w: 9, h: 1, fontSize: 36, bold: true, align: 'center' })
+  titleSlide.addText('Generated with Beautiful Mindmap', { x: 0.5, y: 2.7, w: 9, h: 0.5, fontSize: 16, align: 'center', color: '808080' })
+
+  // Collect one branch per main child, with nested bullets
+  const branches: { title: string; bullets: string[] }[] = []
+
+  const traverse = (nodeId: string, depth: number, branchIndex: number) => {
     const node = nodes[nodeId]
     if (!node) return
 
     if (depth === 1) {
-      // Create a new slide for each main branch
-      pptx.addSlide({
-        title: node.text,
-        content: [],
-        layout: 'content'
-      })
-    } else if (depth > 1) {
-      // Add bullet points to current slide
-      const currentSlide = pptx.slides[pptx.slides.length - 1]
-      currentSlide.content.push({
-        text: node.text,
-        level: depth - 1
-      })
+      branches.push({ title: node.text, bullets: [] })
+      branchIndex = branches.length - 1
+    } else if (depth > 1 && branchIndex >= 0) {
+      branches[branchIndex].bullets.push(node.text)
     }
 
     if (node.children && node.children.length > 0) {
       node.children.forEach((childId: string) => {
-        traverse(childId, depth + 1, node.text)
+        traverse(childId, depth + 1, branchIndex)
       })
     }
   }
@@ -131,12 +123,20 @@ export const exportToPowerPoint = async (nodes: Record<string, any>, filename: s
   const rootId = Object.keys(nodes)[0]
   if (rootId && nodes[rootId].children) {
     nodes[rootId].children.forEach((childId: string) => {
-      traverse(childId, 1)
+      traverse(childId, 1, -1)
     })
   }
 
-  const buffer = await pptx.write('arraybuffer')
-  const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' })
+  // One slide per branch
+  branches.forEach((branch) => {
+    const slide = pptx.addSlide()
+    slide.addText(branch.title, { x: 0.5, y: 0.5, w: 9, h: 0.8, fontSize: 28, bold: true })
+    const bulletItems = branch.bullets.map((b) => ({ text: b, options: { bullet: true } }))
+    slide.addText(bulletItems, { x: 0.7, y: 1.5, w: 8.6, h: 5, fontSize: 16, valign: 'top' })
+  })
+
+  const buffer = await pptx.write({ outputType: 'arraybuffer' })
+  const blob = new Blob([buffer as ArrayBuffer], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.download = `${filename}.pptx`
