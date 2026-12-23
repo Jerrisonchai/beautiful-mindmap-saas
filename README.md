@@ -105,7 +105,9 @@ npm run dev
 ![Templates](docs/screenshots/templates.png)
 
 ### Live Demo
-*A live demo is coming soon!*
+**[beautiful-mindmap-saas.vercel.app](https://beautiful-mindmap-saas.vercel.app)**
+
+> **Note:** the deployed demo runs on Vercel (serverless). Real-time collaboration (WebSocket via `server.js`) requires a long-running Node server (e.g. Railway/Render) and is not active on the Vercel demo — editor, auth, cloud sync (Supabase/Postgres), templates and export all work.
 
 ---
 

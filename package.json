@@ -1,6 +1,6 @@
 {
   "name": "beautiful-mindmap-saas",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "node server.js",
@@ -47,5 +47,6 @@
     "prisma": "^5.22.0",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.4.3"
-  }
+  },
+  "description": "Beautiful Mindmap — a mindmapping SaaS with cloud sync, templates, and advanced export (Markdown, DOCX, PPTX)."
 }
