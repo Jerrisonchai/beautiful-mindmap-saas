@@ -9,16 +9,16 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Brain className="w-8 h-8 text-primary-600" />
-            <span className="text-xl font-bold gradient-text">Beautiful Mindmap</span>
+            <span className="text-lg md:text-xl font-bold gradient-text">Beautiful Mindmap</span>
           </div>
-          <div className="flex items-center gap-6">
-            <Link href="/features" className="text-gray-600 hover:text-primary-600 transition-colors">
+          <div className="flex items-center gap-4 md:gap-6">
+            <Link href="/features" className="hidden md:inline-block text-gray-600 hover:text-primary-600 transition-colors">
               Features
             </Link>
-            <Link href="/pricing" className="text-gray-600 hover:text-primary-600 transition-colors">
+            <Link href="/pricing" className="hidden md:inline-block text-gray-600 hover:text-primary-600 transition-colors">
               Pricing
             </Link>
-            <Link href="/editor" className="px-6 py-2 bg-primary-600 text-white rounded-full hover:bg-primary-700 transition-all shadow-lg hover:shadow-xl">
+            <Link href="/editor" className="px-4 md:px-6 py-2 bg-primary-600 text-white rounded-full hover:bg-primary-700 transition-all shadow-lg hover:shadow-xl text-sm md:text-base whitespace-nowrap">
               Start Creating
             </Link>
           </div>

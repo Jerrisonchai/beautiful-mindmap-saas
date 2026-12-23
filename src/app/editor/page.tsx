@@ -41,6 +41,7 @@ export default function MindmapEditor() {
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const [isDragging, setIsDragging] = useState(false)
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 })
+  const [pinchStart, setPinchStart] = useState<{ distance: number; scale: number } | null>(null)
   const [isConnected, setIsConnected] = useState(false)
   const [activeUsers, setActiveUsers] = useState<string[]>([])
   const [isClient, setIsClient] = useState(false)
@@ -223,6 +224,37 @@ export default function MindmapEditor() {
     setScale(prev => Math.min(Math.max(prev * delta, 0.2), 3))
   }
 
+  const getTouchDistance = (t1: React.Touch, t2: React.Touch) => {
+    return Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY)
+  }
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length === 1) {
+      const touch = e.touches[0]
+      setIsDragging(true)
+      setDragStart({ x: touch.clientX - pan.x, y: touch.clientY - pan.y })
+    } else if (e.touches.length === 2) {
+      setIsDragging(false)
+      setPinchStart({ distance: getTouchDistance(e.touches[0], e.touches[1]), scale })
+    }
+  }
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (e.touches.length === 1 && isDragging) {
+      const touch = e.touches[0]
+      setPan({ x: touch.clientX - dragStart.x, y: touch.clientY - dragStart.y })
+    } else if (e.touches.length === 2 && pinchStart) {
+      const newDistance = getTouchDistance(e.touches[0], e.touches[1])
+      const newScale = Math.min(Math.max(pinchStart.scale * (newDistance / pinchStart.distance), 0.2), 3)
+      setScale(newScale)
+    }
+  }
+
+  const handleTouchEnd = () => {
+    setIsDragging(false)
+    setPinchStart(null)
+  }
+
   const renderConnections = () => {
     const connections: JSX.Element[] = []
     Object.values(nodes).forEach(node => {
@@ -258,11 +290,11 @@ export default function MindmapEditor() {
   return (
     <div className="h-screen flex flex-col">
       {/* Toolbar */}
-      <div className="glass px-6 py-3 flex items-center justify-between">
+      <div className="glass px-3 md:px-6 py-3 flex items-center justify-between gap-2 overflow-x-auto">
         <div className="flex items-center gap-4">
           <h1 className="text-xl font-bold gradient-text">Beautiful Mindmap</h1>
           <div className="h-6 w-px bg-gray-300" />
-          <div className="flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-2">
             {isConnected ? (<> <Wifi className="w-4 h-4 text-green-500" /> <span className="text-sm text-green-600">Connected</span> {activeUsers.length > 0 && (<div className="flex items-center gap-1 ml-2"><Users className="w-4 h-4 text-primary-500" /> <span className="text-sm text-gray-600">{activeUsers.length + 1} users</span></div>)}</>) : (<> <WifiOff className="w-4 h-4 text-red-500" /> <span className="text-sm text-red-600">Offline</span> </>)}
           </div>
           {user && (
@@ -271,7 +303,7 @@ export default function MindmapEditor() {
                 {isSaving ? <Cloud className="w-4 h-4 animate-pulse" /> : <Save className="w-4 h-4" />}
                 {isSaving ? 'Saving...' : 'Save'}
               </button>
-              {lastSaved && <span className="text-xs text-gray-500">Saved {lastSaved.toLocaleTimeString()}</span>}
+              {lastSaved && <span className="hidden md:inline text-xs text-gray-500">Saved {lastSaved.toLocaleTimeString()}</span>}
             </div>
           )}
         </div>
@@ -284,7 +316,7 @@ export default function MindmapEditor() {
           <span className="text-sm font-mono">{Math.round(scale * 100)}%</span>
           <button onClick={() => setScale(s => Math.max(s - 0.1, 0.2))} className="p-2 hover:bg-white/20 rounded-lg transition-colors"><ZoomOut className="w-5 h-5" /></button>
           <div className="h-6 w-px bg-gray-300" />
-          <button className="flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"><Share2 className="w-4 h-4" />Share</button>
+          <button className="hidden md:flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"><Share2 className="w-4 h-4" />Share</button>
           
           {/* Export Dropdown */}
           <div className="relative group">
@@ -332,13 +364,13 @@ export default function MindmapEditor() {
       <TemplateSelector isOpen={showTemplateSelector} onClose={() => setShowTemplateSelector(false)} onSelectTemplate={handleSelectTemplate} />
 
       {/* Canvas */}
-      <div ref={canvasRef} className="flex-1 bg-gradient-to-br from-primary-50 via-white to-accent-50/30 relative overflow-hidden cursor-grab active:cursor-grabbing" onMouseDown={handleCanvasMouseDown} onMouseMove={handleCanvasMouseMove} onMouseUp={handleCanvasMouseUp} onMouseLeave={handleCanvasMouseUp} onWheel={handleWheel}>
+      <div ref={canvasRef} className="flex-1 bg-gradient-to-br from-primary-50 via-white to-accent-50/30 relative overflow-hidden cursor-grab active:cursor-grabbing touch-none" onMouseDown={handleCanvasMouseDown} onMouseMove={handleCanvasMouseMove} onMouseUp={handleCanvasMouseUp} onMouseLeave={handleCanvasMouseUp} onWheel={handleWheel} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} onTouchCancel={handleTouchEnd}>
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle, #000 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
         <svg className="absolute inset-0 pointer-events-none">{renderConnections()}</svg>
         {renderNodes()}
         <div className="absolute bottom-6 left-6 glass px-4 py-3 rounded-lg text-sm text-gray-600 shadow-depth">
           <p><strong>Double-click</strong> node to expand/collapse</p>
-          <p><strong>Drag</strong> canvas to pan • <strong>Scroll</strong> to zoom</p>
+          <p><strong>Drag</strong> canvas to pan • <strong>Scroll / pinch</strong> to zoom</p>
           {isConnected && <p className="text-green-600 mt-1 font-medium">✨ Real-time collaboration active</p>}
         </div>
       </div>
